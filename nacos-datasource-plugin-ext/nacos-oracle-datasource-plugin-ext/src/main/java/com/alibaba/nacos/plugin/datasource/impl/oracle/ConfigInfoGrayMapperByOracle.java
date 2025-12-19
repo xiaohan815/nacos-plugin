@@ -13,19 +13,22 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
 package com.alibaba.nacos.plugin.datasource.impl.oracle;
 
 import com.alibaba.nacos.plugin.datasource.constants.DatabaseTypeConstant;
-import com.alibaba.nacos.plugin.datasource.impl.base.BaseConfigInfoAggrMapper;
+import com.alibaba.nacos.plugin.datasource.impl.base.BaseConfigInfoGrayMapper;
 
-/***
- * @author onewe
- */
-public class ConfigInfoAggrMapperByOracle extends BaseConfigInfoAggrMapper {
-
-	@Override
-	public String getDataSource() {
-		return DatabaseTypeConstant.ORACLE;
-	}
-
+/**
+ * Oracle 实现 ConfigInfoGrayMapper。
+ *
+ * @author Long Yu
+ **/
+public class ConfigInfoGrayMapperByOracle extends BaseConfigInfoGrayMapper {
+    
+    @Override
+    public String getDataSource() {
+        return DatabaseTypeConstant.ORACLE;
+    }
 }
+

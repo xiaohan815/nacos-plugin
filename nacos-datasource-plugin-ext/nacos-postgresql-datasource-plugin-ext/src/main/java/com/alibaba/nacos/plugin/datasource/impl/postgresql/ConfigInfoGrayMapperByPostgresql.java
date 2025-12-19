@@ -17,19 +17,18 @@
 package com.alibaba.nacos.plugin.datasource.impl.postgresql;
 
 import com.alibaba.nacos.plugin.datasource.constants.DatabaseTypeConstant;
-import com.alibaba.nacos.plugin.datasource.impl.base.BaseConfigInfoAggrMapper;
+import com.alibaba.nacos.plugin.datasource.impl.base.BaseConfigInfoGrayMapper;
 
 /**
- * The postgresql implementation of ConfigInfoAggrMapper.
+ * PostgreSQL 实现 ConfigInfoGrayMapper。
  *
  * @author Long Yu
  **/
-
-public class ConfigInfoAggrMapperByPostgresql extends BaseConfigInfoAggrMapper {
+public class ConfigInfoGrayMapperByPostgresql extends BaseConfigInfoGrayMapper {
     
     @Override
     public String getDataSource() {
         return DatabaseTypeConstant.POSTGRESQL;
     }
-    
 }
+

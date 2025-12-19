@@ -16,21 +16,18 @@
 package com.alibaba.nacos.plugin.datasource.impl.oracle;
 
 import com.alibaba.nacos.common.utils.CollectionUtils;
-import com.alibaba.nacos.common.utils.NamespaceUtil;
 import com.alibaba.nacos.plugin.datasource.constants.DatabaseTypeConstant;
 import com.alibaba.nacos.plugin.datasource.constants.FieldConstant;
-import com.alibaba.nacos.plugin.datasource.impl.mysql.HistoryConfigInfoMapperByMySql;
-import com.alibaba.nacos.plugin.datasource.mapper.HistoryConfigInfoMapper;
+import com.alibaba.nacos.plugin.datasource.impl.base.BaseHistoryConfigInfoMapper;
 import com.alibaba.nacos.plugin.datasource.model.MapperContext;
 import com.alibaba.nacos.plugin.datasource.model.MapperResult;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /***
+ * Oracle 实现 HistoryConfigInfoMapper。
+ *
  * @author onewe
  */
-public class HistoryConfigInfoMapperOracle extends HistoryConfigInfoMapperByMySql {
+public class HistoryConfigInfoMapperOracle extends BaseHistoryConfigInfoMapper {
 
 	@Override
 	public MapperResult removeConfigHistory(MapperContext context) {

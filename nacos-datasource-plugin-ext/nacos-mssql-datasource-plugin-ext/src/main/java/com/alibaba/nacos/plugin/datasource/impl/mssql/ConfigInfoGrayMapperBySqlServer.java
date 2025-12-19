@@ -1,5 +1,5 @@
 /*
- * Copyright 1999-2022 Alibaba Group Holding Ltd.
+ * Copyright 1999-2023 Alibaba Group Holding Ltd.
  *
  * Licensed under the Apache License, Version 2.0 (the "License");
  * you may not use this file except in compliance with the License.
@@ -14,27 +14,21 @@
  * limitations under the License.
  */
 
-package com.alibaba.nacos.plugin.datasource.impl.dm;
+package com.alibaba.nacos.plugin.datasource.impl.mssql;
 
 import com.alibaba.nacos.plugin.datasource.constants.DatabaseTypeConstant;
-import com.alibaba.nacos.plugin.datasource.constants.PrimaryKeyConstant;
-import com.alibaba.nacos.plugin.datasource.impl.base.BaseConfigInfoAggrMapper;
+import com.alibaba.nacos.plugin.datasource.impl.base.BaseConfigInfoGrayMapper;
 
 /**
- * The dameng implementation of ConfigInfoAggrMapper.
+ * SQL Server 实现 ConfigInfoGrayMapper。
  *
- * @author Xiao Yong
+ * @author Long Yu
  **/
-
-public class ConfigInfoAggrMapperByDaMeng extends BaseConfigInfoAggrMapper {
-
+public class ConfigInfoGrayMapperBySqlServer extends BaseConfigInfoGrayMapper {
+    
     @Override
     public String getDataSource() {
-        return DatabaseTypeConstant.DM;
-    }
-
-    @Override
-    public String[] getPrimaryKeyGeneratedKeys() {
-        return PrimaryKeyConstant.UPPER_RETURN_PRIMARY_KEYS;
+        return DatabaseTypeConstant.SQLSERVER;
     }
 }
+

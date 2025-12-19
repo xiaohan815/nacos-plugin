@@ -19,16 +19,16 @@ package com.alibaba.nacos.plugin.datasource.impl.mssql;
 import com.alibaba.nacos.common.utils.CollectionUtils;
 import com.alibaba.nacos.plugin.datasource.constants.DatabaseTypeConstant;
 import com.alibaba.nacos.plugin.datasource.constants.FieldConstant;
-import com.alibaba.nacos.plugin.datasource.impl.mysql.HistoryConfigInfoMapperByMySql;
+import com.alibaba.nacos.plugin.datasource.impl.base.BaseHistoryConfigInfoMapper;
 import com.alibaba.nacos.plugin.datasource.model.MapperContext;
 import com.alibaba.nacos.plugin.datasource.model.MapperResult;
 
 /**
- * The SQL Server implementation of HistoryConfigInfoMapper.
+ * SQL Server 实现 HistoryConfigInfoMapper。
  *
  * @author QY Li
  **/
-public class HistoryConfigInfoMapperBySqlServer extends HistoryConfigInfoMapperByMySql {
+public class HistoryConfigInfoMapperBySqlServer extends BaseHistoryConfigInfoMapper {
     
     @Override
     public MapperResult removeConfigHistory(MapperContext context) {
@@ -41,9 +41,9 @@ public class HistoryConfigInfoMapperBySqlServer extends HistoryConfigInfoMapperB
     @Override
     public MapperResult pageFindConfigHistoryFetchRows(MapperContext context) {
         String sql =
-                "SELECT nid, data_id, group_id, tenant_id, app_name, src_ip, src_user, op_type, gmt_create, gmt_modified "
+                "SELECT nid,data_id,group_id,tenant_id,app_name,src_ip,src_user,op_type,ext_info,publish_type,gray_name,gmt_create,gmt_modified "
                         + " FROM his_config_info "
-                        + " WHERE data_id = ? AND group_id = ? AND tenant_id = ? ORDER BY nid DESC "
+                        + " WHERE data_id = ? AND group_id = ? AND tenant_id = ? ORDER BY nid DESC OFFSET "
                         + context.getStartRow() + " ROWS FETCH NEXT " + context.getPageSize() + " ROWS ONLY ";
         return new MapperResult(sql, CollectionUtils.list(context.getWhereParameter(FieldConstant.DATA_ID),
                 context.getWhereParameter(FieldConstant.GROUP_ID), context.getWhereParameter(FieldConstant.TENANT_ID)));

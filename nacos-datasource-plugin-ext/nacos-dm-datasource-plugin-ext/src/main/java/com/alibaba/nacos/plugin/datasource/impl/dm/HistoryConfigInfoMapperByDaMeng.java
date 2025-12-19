@@ -18,14 +18,14 @@ package com.alibaba.nacos.plugin.datasource.impl.dm;
 
 import com.alibaba.nacos.plugin.datasource.constants.DatabaseTypeConstant;
 import com.alibaba.nacos.plugin.datasource.constants.PrimaryKeyConstant;
-import com.alibaba.nacos.plugin.datasource.impl.mysql.HistoryConfigInfoMapperByMySql;
+import com.alibaba.nacos.plugin.datasource.impl.base.BaseHistoryConfigInfoMapper;
 
 /**
- * The dameng implementation of HistoryConfigInfoMapper.
+ * 达梦数据库实现 HistoryConfigInfoMapper。
  *
  * @author Xiao Yong
  **/
-public class HistoryConfigInfoMapperByDaMeng extends HistoryConfigInfoMapperByMySql {
+public class HistoryConfigInfoMapperByDaMeng extends BaseHistoryConfigInfoMapper {
 
     @Override
     public String getDataSource() {
